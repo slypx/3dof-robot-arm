@@ -1,0 +1,96 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Teleop</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Arial;margin:16px}
+ .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ .box{border:1px solid #ddd;border-radius:12px;padding:12px;margin:12px 0}
+ .badge{padding:3px 8px;border:1px solid #ccc;border-radius:999px}
+ video{max-width:100%;border-radius:12px}
+ .ok{color:#0a0}.err{color:#b00}
+</style>
+</head><body>
+<h2>Web Teleop <span id="status" class="badge err">disconnected</span></h2>
+
+<div class="box">
+  <div class="row">
+    Host: <input id="host" size="18" placeholder="IP:9090">
+    <button id="connect">Connect</button>
+    <button id="home">Home</button>
+    <button id="reset">Reset</button>
+    <span id="dead" class="badge">HOLD SHIFT</span>
+  </div>
+  <pre>
+Keys (SHIFT+letter):
+  Arm: A/D S/W Q/E F/R
+  Grip: J/U K/I
+  Home: h   Reset: z
+  Step: +/-   Turbo: ;
+</pre>
+</div>
+
+<div class="box">
+  <h3>Camera (/camera/image_raw)</h3>
+  <video id="cam" autoplay playsinline muted></video>
+</div>
+
+<script>
+(()=> {
+  const ARM=["base_yaw","joint2","joint3","joint4"],GRIP=["joint5","joint6"];
+  const LIMITS={base_yaw:[-Math.PI,Math.PI],joint2:[-3.14,3.14],joint3:[-2.618,2.618],
+                joint4:[-1.571,1.571],joint5:[-0.04433,0],joint6:[0,0.04433]};
+  const HOME={base_yaw:0,joint2:0,joint3:0,joint4:0,joint5:-0.02,joint6:+0.02};
+  const status=document.getElementById('status'),host=document.getElementById('host');
+  const video=document.getElementById('cam'),dead=document.getElementById('dead');
+  let ws=null,connected=false,js={},armStep=5*Math.PI/180,gripStep=0.01,last=0,turbo=false;
+  function setConn(ok){connected=ok;status.textContent=ok?'connected':'disconnected';status.className='badge '+(ok?'ok':'err');}
+  function wsSend(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));}
+  const adv=(topic,type)=>wsSend({op:'advertise',topic,type});
+  const pub=(topic,msg)=>wsSend({op:'publish',topic,msg});
+  const sub=(topic,type)=>wsSend({op:'subscribe',topic,type});
+  const reset=()=>wsSend({op:'call_service',service:'/scene/reset',args:{},id:'r1'});
+  const clamp=(n,v)=>{const r=LIMITS[n];return Math.max(r[0],Math.min(r[1],v));};
+  const mk=(names,t)=>({positions:names.map(n=>t[n]??0),time_from_start:{secs:0,nsecs:150000000}});
+  function send(t){if(!connected)return;
+    pub('/arm_controller/command',{header:{stamp:{secs:0,nsecs:0}},joint_names:ARM,points:[mk(ARM,t)]});
+    pub('/gripper_controller/command',{header:{stamp:{secs:0,nsecs:0}},joint_names:GRIP,points:[mk(GRIP,t)]});}
+  function home(){let t={...js};for(const k in HOME)t[k]=HOME[k];send(t);}
+  function connect(){
+    const hp=(host.value||location.hostname+':9090').trim();host.value=hp;
+    try{ws&&ws.close();}catch(e){}
+    ws=new WebSocket('ws://'+hp);
+    ws.onopen=()=>{
+      setConn(true);adv('/arm_controller/command','trajectory_msgs/JointTrajectory');
+      adv('/gripper_controller/command','trajectory_msgs/JointTrajectory');
+      sub('/joint_states','sensor_msgs/JointState');
+      const httpHost=hp.split(':')[0]+':8080';
+      video.src="http://"+httpHost+"/stream?topic=/camera/image_raw";
+    };
+    ws.onclose=()=>setConn(false);ws.onerror=()=>setConn(false);
+    ws.onmessage=ev=>{const m=JSON.parse(ev.data);
+      if(m.topic==='/joint_states'){const n=m.msg.name,p=m.msg.position;
+        for(let i=0;i<n.length;i++)js[n[i]]=p[i];}
+      if(m.service==='/scene/reset'&&m.result)alert(m.result.message||'Scene reset');};
+  }
+  document.getElementById('connect').onclick=connect;
+  document.getElementById('home').onclick=home;
+  document.getElementById('reset').onclick=reset;
+  const map={'a':['base_yaw',-1],'d':['base_yaw',+1],'s':['joint2',-1],'w':['joint2',+1],
+             'q':['joint3',-1],'e':['joint3',+1],'f':['joint4',-1],'r':['joint4',+1],
+             'j':['joint5',-1],'u':['joint5',+1],'k':['joint6',-1],'i':['joint6',+1]};
+  window.addEventListener('keydown',ev=>{
+    if(ev.key==='h'){home();return;}
+    if(ev.key==='z'){reset();return;}
+    if(ev.key==='+'){armStep=Math.min(0.26,armStep*1.5);gripStep=Math.min(0.03,gripStep*1.5);return;}
+    if(ev.key==='-'){armStep=Math.max(0.009,armStep/1.5);gripStep=Math.max(0.001,gripStep/1.5);return;}
+    if(ev.key===';'){turbo=true;return;}
+    if(!ev.shiftKey){dead.style.color='#b00';return;}else dead.style.color='#0a0';
+    const now=performance.now();if(now-last<20)return;last=now;
+    const m=map[ev.key];if(!m)return;
+    const[name,sgn]=m,t={...js},step=(name==='joint5'||name==='joint6')?gripStep:armStep;
+    t[name]=clamp(name,(js[name]??0)+(turbo?2:1)*sgn*step);turbo=false;send(t);
+  });
+})();
+</script>
+</body></html>
+

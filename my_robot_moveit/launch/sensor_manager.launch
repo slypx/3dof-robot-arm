@@ -1,0 +1,21 @@
+<launch>
+  <!-- Namespace where move_group lives -->
+  <arg name="ns" default="move_group"/>
+
+  <!-- Path to your perception config -->
+  <arg name="config" default="$(find my_robot_moveit)/config/sensors_3d.yaml"/>
+
+  <!-- Load the 3D sensor config into move_group -->
+  <rosparam ns="$(arg ns)" command="load" file="$(arg config)"/>
+
+  <!-- Apply a few helpful defaults for the occupancy map monitor -->
+  <param name="$(arg ns)/octomap_frame" value="world"/>
+  <param name="$(arg ns)/octomap_resolution" value="0.05"/>   <!-- 5 cm voxels -->
+  <param name="$(arg ns)/max_range" value="5.0"/>
+
+  <!-- Keep topic names centralized in the xml include below if you want to override -->
+  <include file="$(find my_robot_moveit)/launch/sensor_manager.launch.xml">
+    <arg name="ns" value="$(arg ns)"/>
+  </include>
+</launch>
+

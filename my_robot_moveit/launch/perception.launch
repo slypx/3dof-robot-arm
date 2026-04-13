@@ -1,0 +1,10 @@
+<launch>
+  <node pkg="my_robot_moveit" type="cloud_filter_node" name="cloud_filter_node" output="screen">
+    <param name="in_topic"  value="/rgbd_camera/depth/points"/>
+    <param name="out_topic" value="/filtered_cloud"/>
+    <param name="voxel_leaf" value="0.02"/>  <!-- 2cm -->
+    <param name="z_min" value="0.10"/>
+    <param name="z_max" value="5.00"/>
+  </node>
+</launch>
+

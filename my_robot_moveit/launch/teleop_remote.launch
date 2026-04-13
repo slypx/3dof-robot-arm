@@ -1,0 +1,10 @@
+<launch>
+  <!-- Optional: adjust step sizes -->
+  <arg name="arm_step_deg" default="2.5"/>
+  <arg name="grip_step_m"  default="0.005"/>
+
+  <node pkg="my_robot_moveit" type="teleop_arm.py" name="teleop_arm" output="screen">
+    <!-- (If you want to pass parameters, expose them in the node and rosparam set) -->
+  </node>
+</launch>
+

@@ -1,0 +1,12 @@
+<launch>
+  <!-- Joint state publisher GUI -->
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
+
+  <!-- Robot state publisher -->
+  <param name="robot_description" textfile="$(find my_robot_description)/urdf/three_dof_robot.urdf" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+  <!-- RViz -->
+  <node name="rviz" pkg="rviz" type="rviz" />
+</launch>
+

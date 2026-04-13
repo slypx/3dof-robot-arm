@@ -1,0 +1,7 @@
+<launch>
+  <include file="$(find my_robot_moveit)/launch/demo_gazebo.launch"/>
+  <include file="$(find my_robot_moveit)/launch/spawn_objects.launch"/>
+  <include file="$(find my_robot_moveit)/launch/teleop_web.launch"/>
+  <include file="$(find my_robot_moveit)/launch/scene_tools.launch"/>
+</launch>
+

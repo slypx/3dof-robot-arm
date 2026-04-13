@@ -1,0 +1,16 @@
+allowed_collision_matrix:
+  entry_names: [link5, link6, gripper, cube_a, object, camera_link]
+  entry_values:
+    # link5
+    - [false,  true,  true,  true,  true,  true]
+    # link6
+    - [ true, false,  true,  true,  true,  true]
+    # gripper
+    - [ true,  true, false,  true,  true,  true]
+    # cube_a
+    - [ true,  true,  true, false,  true,  true]
+    # object
+    - [ true,  true,  true,  true, false,  true]
+    # camera_link (allowed with all)
+    - [ true,  true,  true,  true,  true, false]
+

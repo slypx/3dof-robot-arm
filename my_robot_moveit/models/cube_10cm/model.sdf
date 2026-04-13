@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="cube_10cm">
+    <static>true</static>
+    <link name="cube">
+      <collision name="collision">
+        <geometry>
+          <box><size>0.1 0.1 0.1</size></box>
+        </geometry>
+
+        <!-- Same mask as fingers & the 4 cm cube -->
+        <contact>
+          <collide_without_contact>false</collide_without_contact>
+          <collide_bitmask>0x01</collide_bitmask>
+        </contact>
+
+        <surface>
+          <friction>
+            <ode><mu>1.0</mu><mu2>1.0</mu2></ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1e6</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <box><size>0.1 0.1 0.1</size></box>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.7 1</ambient>
+          <diffuse>0.3 0.3 0.7 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
+

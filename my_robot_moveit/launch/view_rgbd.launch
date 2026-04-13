@@ -1,0 +1,5 @@
+<launch>
+  <!-- Start RViz with a config -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find my_robot_moveit)/rviz/view_rgbd.rviz" output="screen"/>
+</launch>
+

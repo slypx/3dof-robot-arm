@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Args -->
+  <arg name="paused" default="false"/>
+  <arg name="gui" default="true"/>
+  <arg name="world_name" default="$(find gazebo_ros)/worlds/empty.world"/>
+  <arg name="robot_model_name" default="three_dof_arm"/>
+
+  <!-- Use sim time -->
+  <param name="use_sim_time" value="true"/>
+
+  <!-- Load lidar-enabled robot_description from xacro wrapper -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro '$(find my_robot_description)/urdf/three_dof_robot_with_lidar.urdf.xacro'"/>
+
+  <!-- Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="world_name" value="$(arg world_name)"/>
+  </include>
+
+  <!-- State publisher -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" output="screen"/>
+
+  <!-- Spawn robot from the param -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_three_dof_robot" output="screen"
+        args="-param robot_description -urdf -model $(arg robot_model_name)"/>
+
+  <!-- Spawn cubes (same positions you’ve been using) -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_cube_a" output="screen"
+        args="-sdf -file $(find my_robot_moveit)/models/cube_10cm/model.sdf -model cube_a -x 0.30 -y 0.00 -z 0.05"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_cube_b" output="screen"
+        args="-sdf -file $(find my_robot_moveit)/models/cube_10cm/model.sdf -model cube_b -x 0.00 -y -0.30 -z 0.05"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_object" output="screen"
+        args="-sdf -file $(find my_robot_moveit)/models/cube_4cm/model.sdf -model object -x 0.30 -y 0.00 -z 0.125"/>
+</launch>
+

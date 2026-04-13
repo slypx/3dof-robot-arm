@@ -1,0 +1,24 @@
+<launch>
+  <!-- Namespace where move_group lives -->
+  <arg name="ns" default="move_group"/>
+
+  <!-- Some configs pass this in; declare it so roslaunch doesn't error. -->
+  <!-- You can leave the default; it’s harmless even if unused by your setup. -->
+  <arg name="moveit_sensor_manager" default="my_robot_moveit/ROSPointCloudSensorManager"/>
+
+  <!-- Load perception YAML if not already loaded by the parent launch -->
+  <arg name="config" default="$(find my_robot_moveit)/config/sensors_3d.yaml"/>
+  <rosparam ns="$(arg ns)" command="load" file="$(arg config)"/>
+
+  <!-- Publish updates so RViz sees live obstacle map -->
+  <param name="$(arg ns)/planning_scene_monitor/publish_geometry_updates" value="true"/>
+  <param name="$(arg ns)/planning_scene_monitor/publish_state_updates" value="true"/>
+  <param name="$(arg ns)/planning_scene_monitor/publish_transforms_updates" value="true"/>
+
+  <!-- Consume the arg so it isn't 'unused' (harmless param) -->
+  <param name="$(arg ns)/moveit_sensor_manager" value="$(arg moveit_sensor_manager)"/>
+
+  <!-- Use simulated time with Gazebo -->
+  <param name="use_sim_time" value="true"/>
+</launch>
+

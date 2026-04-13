@@ -1,0 +1,14 @@
+<launch>
+  <!-- 1. Core simulation + MoveIt -->
+  <include file="$(find my_robot_moveit)/launch/demo_gazebo.launch"/>
+
+  <!-- 2. Rosbridge WebSocket server (port 9090) -->
+  <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch"/>
+
+  <!-- 3. Web video server (port 8080) -->
+  <node pkg="web_video_server" type="web_video_server" name="web_video_server" output="screen"/>
+
+  <!-- Optional: log so you know where to browse -->
+  <param name="web_teleop_hint" value="Open http://<VM-IP>:8000/teleop.html and connect to <VM-IP>:9090"/>
+</launch>
+

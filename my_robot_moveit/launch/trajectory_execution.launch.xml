@@ -1,0 +1,21 @@
+<launch>
+  <!-- MoveIt controller manager -->
+  <arg name="moveit_controller_manager" default="ros_control"/>
+  <arg name="fake_execution_type" default="interpolate"/>
+  <arg name="moveit_manage_controllers" default="true"/>
+  <param name="moveit_manage_controllers" value="$(arg moveit_manage_controllers)"/>
+
+  <!-- ===== Trajectory execution tuning ===== -->
+  <!-- Let the first trajectory point deviate a bit from the current state (gripper jitter, sim noise) -->
+  <param name="trajectory_execution/allowed_start_tolerance" value="0.15"/>
+  <!-- Be generous with time; many of your arm and gripper motions finish but MoveIt cancels early -->
+  <param name="trajectory_execution/allowed_execution_duration_scaling" value="3.0"/>
+  <param name="trajectory_execution/allowed_goal_duration_margin" value="1.0"/>
+  <!-- Disable watchdog that was tripping your TIMED_OUT messages -->
+  <param name="trajectory_execution/execution_duration_monitoring" value="false"/>
+
+  <!-- Pass through to the chosen controller manager -->
+  <include file="$(dirname)/$(arg moveit_controller_manager)_moveit_controller_manager.launch.xml"
+           pass_all_args="true"/>
+</launch>
+

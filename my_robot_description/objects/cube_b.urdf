@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<robot name="cube_b">
+  <link name="link">
+    <visual>
+      <geometry>
+        <box size="0.1 0.1 0.1"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.1 0.1 0.1"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.2"/>
+      <inertia ixx="0.0005" ixy="0.0" ixz="0.0"
+               iyy="0.0005" iyz="0.0"
+               izz="0.0005"/>
+    </inertial>
+
+    <gazebo>
+      <static>true</static>
+      <self_collide>false</self_collide>
+      <gravity>true</gravity>
+    </gazebo>
+  </link>
+</robot>
+

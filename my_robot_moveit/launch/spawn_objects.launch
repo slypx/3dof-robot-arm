@@ -1,0 +1,13 @@
+<launch>
+  <arg name="cube_a_x" default="0.30"/><arg name="cube_a_y" default="0.00"/><arg name="cube_a_z" default="0.05"/>
+  <arg name="cube_b_x" default="0.00"/><arg name="cube_b_y" default="-0.30"/><arg name="cube_b_z" default="0.05"/>
+  <arg name="obj_x" default="0.30"/><arg name="obj_y" default="0.00"/><arg name="obj_z" default="0.125"/>
+
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_cube_a" output="screen"
+        args="-sdf -file $(find my_robot_moveit)/models/cube_10cm/model.sdf -model cube_a -x $(arg cube_a_x) -y $(arg cube_a_y) -z $(arg cube_a_z)"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_cube_b" output="screen"
+        args="-sdf -file $(find my_robot_moveit)/models/cube_10cm/model.sdf -model cube_b -x $(arg cube_b_x) -y $(arg cube_b_y) -z $(arg cube_b_z)"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_object" output="screen"
+        args="-sdf -file $(find my_robot_moveit)/models/cube_4cm/model.sdf -model object -x $(arg obj_x) -y $(arg obj_y) -z $(arg obj_z)"/>
+</launch>
+
