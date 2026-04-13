@@ -142,7 +142,7 @@ It provides a foundation for:
 
 ## 👨‍💻 Author
 
-Bruno Pinto
+slypx
 
 ---
 
