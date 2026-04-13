@@ -1,5 +1,7 @@
 # 3DOF Robot Arm (ROS + MoveIt + Gazebo)
 
+<img width="1061" height="865" alt="Screenshot from 2025-10-09 12-23-15" src="https://github.com/user-attachments/assets/5cd42874-b370-4c04-86d9-250694e352bf" />
+
 ## 📌 Overview
 
 This project implements a **3 Degree-of-Freedom (DOF) robotic arm** simulated using **ROS**, **Gazebo**, and **MoveIt!**.
