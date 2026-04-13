@@ -1,6 +1,6 @@
 # 3DOF Robot Arm (ROS + MoveIt + Gazebo)
 
-<img width="1061" height="865" alt="Screenshot from 2025-10-09 12-23-15" src="https://github.com/user-attachments/assets/5cd42874-b370-4c04-86d9-250694e352bf" />
+<img width="980" height="749" alt="Screenshot from 2025-10-09 12-25-22" src="https://github.com/user-attachments/assets/dcd934bd-a295-484f-9f6e-3c625688686b" />
 
 ## 📌 Overview
 
